@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Memory Calm Game</title>
+  <style>
+    body {
+      background: #ecfeff;
+      font-family: Arial;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 80px);
+      gap: 10px;
+      justify-content: center;
+      margin-top: 50px;
+    }
+    .card {
+      width: 80px;
+      height: 80px;
+      background: #67e8f9;
+      font-size: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Match the Cards</h2>
+
+<div class="grid" id="grid"></div>
+
+<script>
+  const emojis = ['🌸','🌸','🌿','🌿','☁','☁','🌊','🌊'];
+  let shuffled = emojis.sort(() => 0.5 - Math.random());
+  let selected = [];
+  let grid = document.getElementById("grid");
+
+  shuffled.forEach((emoji, i) => {
+    let card = document.createElement("div");
+    card.className = "card";
+    card.innerText = "❓";
+    card.onclick = () => {
+      if (selected.length < 2) {
+        card.innerText = emoji;
+        selected.push({ card, emoji });
+      }
+      if (selected.length === 2) {
+        setTimeout(() => {
+          if (selected[0].emoji !== selected[1].emoji) {
+            selected[0].card.innerText = "❓";
+            selected[1].card.innerText = "❓";
+          }
+          selected = [];
+        }, 800);
+      }
+    };
+    grid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>

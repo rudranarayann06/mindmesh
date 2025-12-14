@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calm Breathing</title>
+  <style>
+    body {
+      background: #f0f9ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial;
+    }
+    .bubble {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      animation: breathe 8s infinite;
+    }
+    @keyframes breathe {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.6); }
+      100% { transform: scale(1); }
+    }
+    h2 {
+      position: absolute;
+      top: 20px;
+      color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+  <h2>Breathe In… Breathe Out…</h2>
+  <div class="bubble"></div>
+</body>
+</html>
